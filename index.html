@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>mathfyturunanaljabar</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turunan Fungsi Aljabar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .example-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .formula-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .concept-box {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-rose-200 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">📚 Turunan Fungsi Aljabar</h1>
+            <p class="text-lg text-gray-600"><strong>Khairunnisa, S.Pd</strong></p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="flex flex-wrap justify-center mb-8 bg-white rounded-xl shadow-lg p-2">
+            <button onclick="showTab('pengenalan')" id="tab-pengenalan" class="tab-btn px-6 py-3 mx-1 my-1 rounded-lg font-semibold transition-all duration-300 bg-blue-500 text-white">
+                🎯 Pengenalan
+            </button>
+            <button onclick="showTab('konsep')" id="tab-konsep" class="tab-btn px-6 py-3 mx-1 my-1 rounded-lg font-semibold transition-all duration-300 bg-gray-200 text-gray-700 hover:bg-gray-300">
+                💡 Konsep Dasar
+            </button>
+            <button onclick="showTab('rumus')" id="tab-rumus" class="tab-btn px-6 py-3 mx-1 my-1 rounded-lg font-semibold transition-all duration-300 bg-gray-200 text-gray-700 hover:bg-gray-300">
+                📐 Rumus & Aturan
+            </button>
+            <button onclick="showTab('contoh')" id="tab-contoh" class="tab-btn px-6 py-3 mx-1 my-1 rounded-lg font-semibold transition-all duration-300 bg-gray-200 text-gray-700 hover:bg-gray-300">
+                📝 Contoh Soal
+            </button>
+            <button onclick="showTab('latihan')" id="tab-latihan" class="tab-btn px-6 py-3 mx-1 my-1 rounded-lg font-semibold transition-all duration-300 bg-gray-200 text-gray-700 hover:bg-gray-300">
+                🏋️ Latihan
+            </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="max-w-4xl mx-auto">
+            <!-- Tab Pengenalan -->
+            <div id="pengenalan" class="tab-content active">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">🎯 Apa itu Turunan?</h2>
+                    
+                    <div class="concept-box rounded-xl p-6 text-white mb-6">
+                        <h3 class="text-xl font-bold mb-4">Apa itu Turunan? 🤔</h3>
+                        <p class="text-lg leading-relaxed mb-4">
+                            Turunan adalah cara untuk mengukur <strong>seberapa cepat</strong> suatu fungsi berubah pada titik tertentu.
+                        </p>
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                            <p class="text-lg font-semibold">Contoh Mudah:</p>
+                            <p>Bayangkan kamu naik sepeda motor. Speedometer menunjukkan kecepatan 60 km/jam. Nah, kecepatan ini adalah "turunan" dari jarak yang kamu tempuh!</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-gradient-to-r from-green-400 to-blue-500 rounded-xl p-6 text-white">
+                            <h4 class="text-lg font-bold mb-3">🚗 Dalam Kehidupan</h4>
+                            <p class="mb-2"><strong>Jarak → Kecepatan</strong></p>
+                            <p class="text-sm">Turunan dari jarak adalah kecepatan</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-purple-400 to-pink-500 rounded-xl p-6 text-white">
+                            <h4 class="text-lg font-bold mb-3">📈 Dalam Grafik</h4>
+                            <p class="mb-2"><strong>Kemiringan Garis</strong></p>
+                            <p class="text-sm">Turunan = kemiringan garis singgung</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-orange-400 to-red-500 rounded-xl p-6 text-white">
+                            <h4 class="text-lg font-bold mb-3">💰 Dalam Bisnis</h4>
+                            <p class="mb-2"><strong>Keuntungan → Laju</strong></p>
+                            <p class="text-sm">Seberapa cepat keuntungan bertambah</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl p-6 text-white mb-6">
+                        <h4 class="text-lg font-bold mb-3">🎯 Mengapa Belajar Turunan?</h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="font-semibold mb-2">Dalam Matematika:</p>
+                                <ul class="list-disc list-inside text-sm space-y-1">
+                                    <li>Mencari nilai maksimum dan minimum</li>
+                                    <li>Menggambar grafik fungsi</li>
+                                    <li>Menyelesaikan masalah optimasi</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="font-semibold mb-2">Dalam Kehidupan:</p>
+                                <ul class="list-disc list-inside text-sm space-y-1">
+                                    <li>Menghitung kecepatan dan percepatan</li>
+                                    <li>Mengoptimalkan keuntungan bisnis</li>
+                                    <li>Menganalisis pertumbuhan populasi</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-xl">
+                        <h4 class="text-lg font-bold text-yellow-800 mb-3">🎯 Kegunaan Turunan:</h4>
+                        <ul class="list-disc list-inside text-yellow-700 space-y-2">
+                            <li>Mencari kecepatan dan percepatan dalam fisika</li>
+                            <li>Mengoptimalkan keuntungan dalam ekonomi</li>
+                            <li>Menentukan titik maksimum dan minimum</li>
+                            <li>Menganalisis laju perubahan dalam berbagai bidang</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Konsep -->
+            <div id="konsep" class="tab-content">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">💡 Konsep Dasar Turunan</h2>
+                    
+                    <div class="concept-box rounded-xl p-6 text-white mb-6">
+                        <h3 class="text-xl font-bold mb-4">Definisi Limit</h3>
+                        <p class="text-lg mb-4">Turunan fungsi $f(x)$ didefinisikan sebagai:</p>
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4 text-center">
+                            $$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl p-6 text-white">
+                            <h4 class="text-lg font-bold mb-3">📊 Interpretasi Geometris</h4>
+                            <p class="mb-3">Turunan = Kemiringan garis singgung</p>
+                            <ul class="list-disc list-inside text-sm space-y-1">
+                                <li>$f'(x) > 0$ → fungsi naik</li>
+                                <li>$f'(x) < 0$ → fungsi turun</li>
+                                <li>$f'(x) = 0$ → titik kritis</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gradient-to-br from-pink-500 to-red-500 rounded-xl p-6 text-white">
+                            <h4 class="text-lg font-bold mb-3">🔢 Notasi Turunan</h4>
+                            <div class="space-y-2 text-sm">
+                                <p>$f'(x)$ atau $\frac{df}{dx}$</p>
+                                <p>$y'$ atau $\frac{dy}{dx}$</p>
+                                <p>$D_x f(x)$</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-6">
+                        <h4 class="text-lg font-bold text-blue-800 mb-4">🔍 Langkah Mencari Turunan dengan Definisi:</h4>
+                        <ol class="list-decimal list-inside text-blue-700 space-y-2">
+                            <li>Hitung $f(x+h)$</li>
+                            <li>Hitung $f(x+h) - f(x)$</li>
+                            <li>Bagi dengan $h$: $\frac{f(x+h) - f(x)}{h}$</li>
+                            <li>Hitung limit saat $h \to 0$</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-emerald-500 to-teal-600 rounded-xl p-6 text-white">
+                        <h4 class="text-lg font-bold mb-4">📝 Contoh: Mencari Turunan dengan Definisi</h4>
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4 mb-4">
+                            <p class="font-semibold mb-2">Soal:</p>
+                            <p>Tentukan turunan dari $f(x) = x^2$ menggunakan definisi limit</p>
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                            <p class="font-semibold mb-3">Penyelesaian:</p>
+                            <div class="space-y-3 text-sm">
+                                <p><strong>Langkah 1:</strong> $f(x+h) = (x+h)^2 = x^2 + 2xh + h^2$</p>
+                                <p><strong>Langkah 2:</strong> $f(x+h) - f(x) = x^2 + 2xh + h^2 - x^2 = 2xh + h^2$</p>
+                                <p><strong>Langkah 3:</strong> $\frac{f(x+h) - f(x)}{h} = \frac{2xh + h^2}{h} = \frac{h(2x + h)}{h} = 2x + h$</p>
+                                <p><strong>Langkah 4:</strong> $f'(x) = \lim_{h \to 0} (2x + h) = 2x + 0 = 2x$</p>
+                                <div class="bg-yellow-300 bg-opacity-30 rounded p-2 mt-3">
+                                    <p class="font-bold text-yellow-100">Jadi, $f'(x) = 2x$</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Rumus -->
+            <div id="rumus" class="tab-content">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">📐 Rumus & Aturan Turunan</h2>
+                    
+                    <div class="formula-box rounded-xl p-6 text-white mb-6">
+                        <h3 class="text-xl font-bold mb-4">🔥 Rumus Dasar</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                                <p class="font-semibold mb-2">Konstanta:</p>
+                                <p>$\frac{d}{dx}(c) = 0$</p>
+                            </div>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                                <p class="font-semibold mb-2">Pangkat:</p>
+                                <p>$\frac{d}{dx}(x^n) = nx^{n-1}$</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-green-500 to-teal-500 rounded-xl p-6 text-white">
+                            <h4 class="text-lg font-bold mb-4">➕ Aturan Penjumlahan & Pengurangan</h4>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                                $$\frac{d}{dx}[f(x) \pm g(x)] = f'(x) \pm g'(x)$$
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-blue-500 to-indigo-500 rounded-xl p-6 text-white">
+                            <h4 class="text-lg font-bold mb-4">✖️ Aturan Perkalian</h4>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                                $$\frac{d}{dx}[f(x) \cdot g(x)] = f'(x) \cdot g(x) + f(x) \cdot g'(x)$$
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl p-6 text-white">
+                            <h4 class="text-lg font-bold mb-4">➗ Aturan Pembagian</h4>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                                $$\frac{d}{dx}\left[\frac{f(x)}{g(x)}\right] = \frac{f'(x) \cdot g(x) - f(x) \cdot g'(x)}{[g(x)]^2}$$
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-orange-500 to-red-500 rounded-xl p-6 text-white">
+                            <h4 class="text-lg font-bold mb-4">🔗 Aturan Rantai</h4>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                                $$\frac{d}{dx}[f(g(x))] = f'(g(x)) \cdot g'(x)$$
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 bg-gray-50 rounded-xl p-6 mb-6">
+                        <h4 class="text-lg font-bold text-gray-800 mb-4">📋 Tabel Turunan Fungsi Umum</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse border border-gray-300">
+                                <thead>
+                                    <tr class="bg-gray-200">
+                                        <th class="border border-gray-300 px-4 py-2">Fungsi $f(x)$</th>
+                                        <th class="border border-gray-300 px-4 py-2">Turunan $f'(x)$</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="border border-gray-300 px-4 py-2">$c$ (konstanta)</td><td class="border border-gray-300 px-4 py-2">$0$</td></tr>
+                                    <tr><td class="border border-gray-300 px-4 py-2">$x$</td><td class="border border-gray-300 px-4 py-2">$1$</td></tr>
+                                    <tr><td class="border border-gray-300 px-4 py-2">$x^2$</td><td class="border border-gray-300 px-4 py-2">$2x$</td></tr>
+                                    <tr><td class="border border-gray-300 px-4 py-2">$x^3$</td><td class="border border-gray-300 px-4 py-2">$3x^2$</td></tr>
+                                    <tr><td class="border border-gray-300 px-4 py-2">$\sqrt{x}$</td><td class="border border-gray-300 px-4 py-2">$\frac{1}{2\sqrt{x}}$</td></tr>
+                                    <tr><td class="border border-gray-300 px-4 py-2">$\frac{1}{x}$</td><td class="border border-gray-300 px-4 py-2">$-\frac{1}{x^2}$</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Contoh Aturan Penjumlahan -->
+                        <div class="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl p-6 text-white">
+                            <h4 class="text-lg font-bold mb-3">📝 Contoh: Aturan Penjumlahan</h4>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4 mb-3">
+                                <p class="font-semibold mb-1">Soal:</p>
+                                <p class="text-sm">$f(x) = 3x^2 + 5x - 7$</p>
+                            </div>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                                <p class="font-semibold mb-2">Penyelesaian:</p>
+                                <div class="text-sm space-y-1">
+                                    <p>$f'(x) = 3(2x) + 5(1) - 0$</p>
+                                    <p class="font-bold text-yellow-300">$f'(x) = 6x + 5$</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contoh Aturan Perkalian -->
+                        <div class="bg-gradient-to-br from-green-500 to-teal-600 rounded-xl p-6 text-white">
+                            <h4 class="text-lg font-bold mb-3">📝 Contoh: Aturan Perkalian</h4>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4 mb-3">
+                                <p class="font-semibold mb-1">Soal:</p>
+                                <p class="text-sm">$f(x) = x^2(3x + 1)$</p>
+                            </div>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                                <p class="font-semibold mb-2">Penyelesaian:</p>
+                                <div class="text-sm space-y-1">
+                                    <p>$u = x^2, u' = 2x$</p>
+                                    <p>$v = 3x + 1, v' = 3$</p>
+                                    <p>$f'(x) = 2x(3x+1) + x^2(3)$</p>
+                                    <p class="font-bold text-yellow-300">$f'(x) = 9x^2 + 2x$</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contoh Aturan Pembagian -->
+                        <div class="bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl p-6 text-white">
+                            <h4 class="text-lg font-bold mb-3">📝 Contoh: Aturan Pembagian</h4>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4 mb-3">
+                                <p class="font-semibold mb-1">Soal:</p>
+                                <p class="text-sm">$f(x) = \frac{2x}{x+1}$</p>
+                            </div>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                                <p class="font-semibold mb-2">Penyelesaian:</p>
+                                <div class="text-sm space-y-1">
+                                    <p>$u = 2x, u' = 2$</p>
+                                    <p>$v = x+1, v' = 1$</p>
+                                    <p>$f'(x) = \frac{2(x+1) - 2x(1)}{(x+1)^2}$</p>
+                                    <p class="font-bold text-yellow-300">$f'(x) = \frac{2}{(x+1)^2}$</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contoh Aturan Rantai -->
+                        <div class="bg-gradient-to-br from-orange-500 to-red-600 rounded-xl p-6 text-white">
+                            <h4 class="text-lg font-bold mb-3">📝 Contoh: Aturan Rantai</h4>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4 mb-3">
+                                <p class="font-semibold mb-1">Soal:</p>
+                                <p class="text-sm">$f(x) = (2x - 1)^3$</p>
+                            </div>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                                <p class="font-semibold mb-2">Penyelesaian:</p>
+                                <div class="text-sm space-y-1">
+                                    <p>$u = 2x - 1, u' = 2$</p>
+                                    <p>$f'(x) = 3(2x-1)^2 \cdot 2$</p>
+                                    <p class="font-bold text-yellow-300">$f'(x) = 6(2x-1)^2$</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Contoh -->
+            <div id="contoh" class="tab-content">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">📝 Contoh Soal & Pembahasan</h2>
+                    
+                    <div class="space-y-8">
+                        <!-- Contoh 1 -->
+                        <div class="example-box rounded-xl p-6 text-white">
+                            <h3 class="text-xl font-bold mb-4">📌 Contoh 1: Fungsi Pangkat Sederhana</h3>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4 mb-4">
+                                <p class="font-semibold mb-2">Soal:</p>
+                                <p>Tentukan turunan dari $f(x) = 3x^4 - 2x^3 + 5x - 7$</p>
+                            </div>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                                <p class="font-semibold mb-2">Penyelesaian:</p>
+                                <div class="space-y-2">
+                                    <p>$f'(x) = \frac{d}{dx}(3x^4) - \frac{d}{dx}(2x^3) + \frac{d}{dx}(5x) - \frac{d}{dx}(7)$</p>
+                                    <p>$f'(x) = 3 \cdot 4x^3 - 2 \cdot 3x^2 + 5 \cdot 1 - 0$</p>
+                                    <p class="font-bold text-yellow-300">$f'(x) = 12x^3 - 6x^2 + 5$</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contoh 2 -->
+                        <div class="bg-gradient-to-r from-green-600 to-teal-600 rounded-xl p-6 text-white">
+                            <h3 class="text-xl font-bold mb-4">📌 Contoh 2: Aturan Perkalian</h3>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4 mb-4">
+                                <p class="font-semibold mb-2">Soal:</p>
+                                <p>Tentukan turunan dari $f(x) = (2x + 1)(x^2 - 3)$</p>
+                            </div>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                                <p class="font-semibold mb-2">Penyelesaian:</p>
+                                <div class="space-y-2">
+                                    <p>Misalkan $u = 2x + 1$ dan $v = x^2 - 3$</p>
+                                    <p>$u' = 2$ dan $v' = 2x$</p>
+                                    <p>$f'(x) = u' \cdot v + u \cdot v'$</p>
+                                    <p>$f'(x) = 2(x^2 - 3) + (2x + 1)(2x)$</p>
+                                    <p>$f'(x) = 2x^2 - 6 + 4x^2 + 2x$</p>
+                                    <p class="font-bold text-yellow-300">$f'(x) = 6x^2 + 2x - 6$</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contoh 3 -->
+                        <div class="bg-gradient-to-r from-pink-600 to-purple-600 rounded-xl p-6 text-white">
+                            <h3 class="text-xl font-bold mb-4">📌 Contoh 3: Aturan Pembagian</h3>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4 mb-4">
+                                <p class="font-semibold mb-2">Soal:</p>
+                                <p>Tentukan turunan dari $f(x) = \frac{x^2 + 1}{x - 2}$</p>
+                            </div>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                                <p class="font-semibold mb-2">Penyelesaian:</p>
+                                <div class="space-y-2">
+                                    <p>Misalkan $u = x^2 + 1$ dan $v = x - 2$</p>
+                                    <p>$u' = 2x$ dan $v' = 1$</p>
+                                    <p>$f'(x) = \frac{u' \cdot v - u \cdot v'}{v^2}$</p>
+                                    <p>$f'(x) = \frac{2x(x-2) - (x^2+1)(1)}{(x-2)^2}$</p>
+                                    <p>$f'(x) = \frac{2x^2 - 4x - x^2 - 1}{(x-2)^2}$</p>
+                                    <p class="font-bold text-yellow-300">$f'(x) = \frac{x^2 - 4x - 1}{(x-2)^2}$</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contoh 4 -->
+                        <div class="bg-gradient-to-r from-orange-600 to-red-600 rounded-xl p-6 text-white">
+                            <h3 class="text-xl font-bold mb-4">📌 Contoh 4: Aturan Rantai</h3>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4 mb-4">
+                                <p class="font-semibold mb-2">Soal:</p>
+                                <p>Tentukan turunan dari $f(x) = (3x^2 - 2x + 1)^5$</p>
+                            </div>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                                <p class="font-semibold mb-2">Penyelesaian:</p>
+                                <div class="space-y-2">
+                                    <p>Misalkan $u = 3x^2 - 2x + 1$, maka $f(x) = u^5$</p>
+                                    <p>$\frac{du}{dx} = 6x - 2$</p>
+                                    <p>$f'(x) = 5u^4 \cdot \frac{du}{dx}$</p>
+                                    <p>$f'(x) = 5(3x^2 - 2x + 1)^4 \cdot (6x - 2)$</p>
+                                    <p class="font-bold text-yellow-300">$f'(x) = (30x - 10)(3x^2 - 2x + 1)^4$</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Latihan -->
+            <div id="latihan" class="tab-content">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">🏋️ Latihan Soal</h2>
+                    
+                    <div class="mb-6">
+                        <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl p-6 text-white mb-6">
+                            <h3 class="text-xl font-bold mb-4">💪 Uji Kemampuan Anda!</h3>
+                            <p>Kerjakan soal-soal berikut dan klik "Lihat Jawaban" untuk memeriksa hasil Anda.</p>
+                        </div>
+
+                        <div class="space-y-6">
+                            <!-- Soal 1 -->
+                            <div class="border-2 border-blue-200 rounded-xl p-6">
+                                <h4 class="text-lg font-bold text-gray-800 mb-3">Soal 1:</h4>
+                                <p class="mb-4">Tentukan turunan dari $f(x) = 4x^3 - 6x^2 + 2x - 8$</p>
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Jawaban Anda:</label>
+                                    <input type="text" id="answer1" placeholder="Masukkan jawaban (contoh: ax^2 + bx + c)" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <button onclick="checkAnswer('answer1', '12x^2 - 12x + 2')" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors mr-2">
+                                    Periksa Jawaban
+                                </button>
+                                <div id="result1" class="mt-3"></div>
+                            </div>
+
+                            <!-- Soal 2 -->
+                            <div class="border-2 border-green-200 rounded-xl p-6">
+                                <h4 class="text-lg font-bold text-gray-800 mb-3">Soal 2:</h4>
+                                <p class="mb-4">Tentukan turunan dari $f(x) = (x + 3)(2x - 1)$</p>
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Jawaban Anda:</label>
+                                    <input type="text" id="answer2" placeholder="Masukkan jawaban (contoh: ax + b)" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500">
+                                </div>
+                                <button onclick="checkAnswer('answer2', '4x + 5')" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                    Periksa Jawaban
+                                </button>
+                                <div id="result2" class="mt-3"></div>
+                            </div>
+
+                            <!-- Soal 3 -->
+                            <div class="border-2 border-purple-200 rounded-xl p-6">
+                                <h4 class="text-lg font-bold text-gray-800 mb-3">Soal 3:</h4>
+                                <p class="mb-4">Tentukan turunan dari $f(x) = \frac{2x + 1}{x^2}$</p>
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Jawaban Anda:</label>
+                                    <input type="text" id="answer3" placeholder="Masukkan jawaban (contoh: (ax + b)/x^n)" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                                </div>
+                                <button onclick="checkAnswer('answer3', '(-2x - 2)/x^3')" class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                    Periksa Jawaban
+                                </button>
+                                <div id="result3" class="mt-3"></div>
+                            </div>
+
+                            <!-- Soal 4 -->
+                            <div class="border-2 border-red-200 rounded-xl p-6">
+                                <h4 class="text-lg font-bold text-gray-800 mb-3">Soal 4:</h4>
+                                <p class="mb-4">Tentukan turunan dari $f(x) = (2x - 3)^4$</p>
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Jawaban Anda:</label>
+                                    <input type="text" id="answer4" placeholder="Masukkan jawaban (contoh: a(bx + c)^n)" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                                </div>
+                                <button onclick="checkAnswer('answer4', '8(2x - 3)^3')" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                    Periksa Jawaban
+                                </button>
+                                <div id="result4" class="mt-3"></div>
+                            </div>
+
+                            <!-- Soal 5 -->
+                            <div class="border-2 border-orange-200 rounded-xl p-6">
+                                <h4 class="text-lg font-bold text-gray-800 mb-3">Soal 5 (Tantangan):</h4>
+                                <p class="mb-4">Tentukan turunan dari $f(x) = \frac{x^2 - 1}{(x + 1)^2}$</p>
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Jawaban Anda:</label>
+                                    <input type="text" id="answer5" placeholder="Masukkan jawaban (contoh: a/(x + b))" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500">
+                                </div>
+                                <button onclick="checkAnswer('answer5', '1/(x + 1)')" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                    Periksa Jawaban
+                                </button>
+                                <div id="result5" class="mt-3"></div>
+                            </div>
+
+                            <!-- Soal Bonus -->
+                            <div class="border-2 border-indigo-200 rounded-xl p-6 bg-gradient-to-r from-indigo-50 to-purple-50">
+                                <h4 class="text-lg font-bold text-gray-800 mb-3">🎯 Soal Bonus:</h4>
+                                <p class="mb-4">Tentukan turunan dari $f(x) = x^3(2x^2 - 5x + 1)$</p>
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Jawaban Anda:</label>
+                                    <input type="text" id="answer6" placeholder="Masukkan jawaban (contoh: ax^n + bx^m + cx^p)" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                                <button onclick="checkAnswer('answer6', '10x^4 - 20x^3 + 3x^2')" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                    Periksa Jawaban
+                                </button>
+                                <div id="result6" class="mt-3"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-xl p-6 text-white">
+                        <h4 class="text-lg font-bold mb-3">🎯 Tips Sukses:</h4>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>Latih terus kemampuan menghitung turunan</li>
+                            <li>Hafalkan rumus-rumus dasar</li>
+                            <li>Perhatikan aturan mana yang harus digunakan</li>
+                            <li>Jangan lupa menyederhanakan hasil akhir</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(button => {
+                button.classList.remove('bg-blue-500', 'text-white');
+                button.classList.add('bg-gray-200', 'text-gray-700');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to selected tab button
+            const activeButton = document.getElementById('tab-' + tabName);
+            activeButton.classList.remove('bg-gray-200', 'text-gray-700');
+            activeButton.classList.add('bg-blue-500', 'text-white');
+
+            // Re-render MathJax for the new content
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function checkAnswer(inputId, correctAnswer) {
+            const userAnswer = document.getElementById(inputId).value.trim();
+            const resultDiv = document.getElementById('result' + inputId.slice(-1));
+            
+            // Normalize answers for comparison (remove spaces, convert to lowercase)
+            const normalizedUser = userAnswer.replace(/\s/g, '').toLowerCase();
+            const normalizedCorrect = correctAnswer.replace(/\s/g, '').toLowerCase();
+            
+            // Alternative correct formats
+            const alternatives = {
+                '12x^2-12x+2': ['12x²-12x+2', '12x2-12x+2'],
+                '4x+5': ['4x+5'],
+                '(-2x-2)/x^3': ['-2(x+1)/x^3', '-(2x+2)/x^3', '-2x/x^3-2/x^3'],
+                '8(2x-3)^3': ['8(2x-3)³', '8(2x-3)3'],
+                '1/(x+1)': ['1/(x+1)'],
+                '10x^4-20x^3+3x^2': ['10x⁴-20x³+3x²', '10x4-20x3+3x2']
+            };
+            
+            let isCorrect = normalizedUser === normalizedCorrect;
+            
+            // Check alternatives
+            if (!isCorrect && alternatives[normalizedCorrect]) {
+                isCorrect = alternatives[normalizedCorrect].some(alt => 
+                    normalizedUser === alt.replace(/\s/g, '').toLowerCase()
+                );
+            }
+            
+            if (isCorrect) {
+                resultDiv.innerHTML = `
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-2">✅</span>
+                            <div>
+                                <p class="font-bold">Benar!</p>
+                                <p class="text-sm">Jawaban Anda: $${userAnswer}$</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-2">❌</span>
+                            <div>
+                                <p class="font-bold">Belum tepat. Coba lagi!</p>
+                                <p class="text-sm">Periksa kembali langkah-langkah Anda dan gunakan rumus turunan yang sesuai.</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Re-render MathJax for the result
+            if (window.MathJax) {
+                MathJax.typesetPromise([resultDiv]);
+            }
+        }
+
+        // Initialize MathJax when page loads
+        window.addEventListener('load', function() {
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98aa5f0863c4ff8f',t:'MTc1OTgwODM2NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+    
+  </body>
+  
+</html>
